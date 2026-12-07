@@ -19,7 +19,7 @@
       if (!value) return null;
       const date = Date.parse(value.date), expiry = Date.parse(value.expiresAt);
       if (value.version !== VERSION || !Number.isFinite(date) || !Number.isFinite(expiry) ||
-          expiry <= Date.now() || expiry > addMonths(new Date(date), 6).getTime() + 86400000 ||
+          expiry <= Date.now() || expiry > addMonths(new Date(date), 6).getTime() ||
           !value.choices || typeof value.choices.statistics !== "boolean" ||
           typeof value.choices.video !== "boolean") {
         localStorage.removeItem(STORAGE_KEY);
@@ -106,9 +106,21 @@
       input.parentElement.querySelector(".cp-consent-switch-state").textContent = input.checked ? "Oui" : "Non";
     }));
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && !overlay.hidden) {
+      if (overlay.hidden) return;
+      if (event.key === "Escape") {
         event.preventDefault();
         storeChoices({ statistics: false, video: false });
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = [...overlay.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href]')];
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
       }
     });
   }
