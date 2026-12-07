@@ -34,6 +34,7 @@
   }
 
   function storeChoices(choices) {
+    const revokeStatistics = !!(saved && saved.choices && saved.choices.statistics && choices.statistics !== true);
     const now = new Date();
     const record = {
       version: VERSION,
@@ -47,6 +48,7 @@
     document.dispatchEvent(new CustomEvent("codexprime:consentchange", { detail: record }));
     applyConsentToEmbeds();
     overlay.hidden = true;
+    if (revokeStatistics) window.location.reload();
   }
 
   function showSettings() {
@@ -157,8 +159,11 @@
   }
 
   function applyConsentToEmbeds() {
-    document.querySelectorAll("[data-consent-video]").forEach(el => renderEmbed(el, "video"));
-    document.querySelectorAll("[data-consent-map]").forEach(el => renderEmbed(el, "map"));
+    document.querySelectorAll("[data-consent-video], [data-consent-map]").forEach(el => {
+      const type = el.hasAttribute("data-consent-video") ? "video" : "map";
+      if (!hasConsent("video") && el.querySelector("iframe")) el.dataset.cpPrepared = "false";
+      renderEmbed(el, type);
+    });
     document.querySelectorAll("[data-consent-video], [data-consent-map]").forEach(el => {
       const button = el.querySelector("button");
       const note = el.querySelector(".cp-consent-embed-note");
@@ -179,6 +184,7 @@
     const script = document.createElement("script");
     script.src = parsed.href;
     script.async = true;
+    script.dataset.cpConsent = "statistics";
     Object.entries(attributes || {}).forEach(([key, value]) => {
       if (!["id", "class", "src", "onload", "onerror"].includes(key)) script.setAttribute(key, String(value));
     });
