@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Informations sur les cookies, le stockage local et les contenus externes de Codex Prime.">
+  <title>Cookies et données — Codex Prime</title>
+  <link rel="stylesheet" href="consentement.css">
+  <style>
+    :root{color-scheme:dark;--bg:#070b16;--panel:#121a30;--text:#f5f7ff;--border:#64748b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,sans-serif}
+    main{width:min(900px,calc(100% - 32px));margin:48px auto;padding:clamp(20px,4vw,36px);background:var(--panel);border:1px solid var(--border);border-radius:18px}
+    a{color:#a5f3fc;text-underline-offset:3px}h1,h2{line-height:1.2}li{margin:.5em 0}
+    .settings-link{display:inline-block;margin-top:12px;padding:10px 14px;border:2px solid #a78bfa;border-radius:9px}
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="./">← Retour à l’accueil</a></p>
+    <h1>Cookies et données</h1>
+    <p>Codex Prime est un site statique. Les services optionnels de mesure d’audience et les contenus intégrés externes ne doivent pas être chargés avant votre choix.</p>
+    <h2>Stockage de votre choix</h2>
+    <p>Le site enregistre dans le stockage local du navigateur (localStorage) la version du panneau, la date du choix, sa date d’expiration et vos deux préférences. Cette donnée est nécessaire pour mémoriser votre décision ; elle n’est pas un cookie et reste stockée sur votre appareil. Elle expire au plus tard six mois après votre choix. Une nouvelle version du panneau ou une date dépassée entraîne une nouvelle demande.</p>
+    <h2>Usages soumis à votre accord</h2>
+    <ul>
+      <li><strong>Statistiques (outil : à préciser)</strong> : aucun outil statistique tiers n’est identifié/configuré dans les fichiers du dépôt examinés. Le chargeur prévu ne charge un script qu’après accord explicite.</li>
+      <li><strong>Vidéos et contenus intégrés (YouTube, cartes)</strong> : aucun contenu YouTube ou carte n’est chargé automatiquement. Les emplacements prévus affichent un bouton et ne créent une iframe qu’après accord et clic sur « Afficher la vidéo » ou « Afficher la carte ».</li>
+    </ul>
+    <h2>Autres connexions externes</h2>
+    <p>Les liens vers des sites tiers ne provoquent pas de connexion tant que vous ne les ouvrez pas. Sur la page Outils, l’infographie hébergée sur un autre domaine est présentée comme un lien, sans chargement automatique de son image. La page Outils interroge également l’API de CODEX-PRIME pour afficher ses fiches et commentaires ; cette API est le service fonctionnel du site, pas un outil de mesure d’audience.</p>
+    <p>Les journaux techniques éventuellement conservés par l’hébergeur ou le service API relèvent de leurs traitements techniques et ne peuvent pas être déterminés depuis le seul code HTML/JavaScript publié.</p>
+    <h2>Modifier ou retirer votre choix</h2>
+    <p>Vous pouvez rouvrir le panneau à tout moment avec le lien ci-dessous. Le refus désactive les deux usages optionnels.</p>
+    <a class="settings-link" href="#parametres" data-open-consent>Paramétrer vos choix</a>
+    <p><a href="donnees-personnelles.html">Consulter les informations sur les données personnelles</a></p>
+  </main>
+  <script src="consentement.js" defer></script>
+</body>
+</html>
