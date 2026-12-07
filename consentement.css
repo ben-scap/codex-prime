@@ -1,0 +1,30 @@
+/* Panneau de consentement Codex Prime */
+.cp-consent-overlay[hidden], #cp-consent-first[hidden], #cp-consent-settings[hidden] { display: none !important; }
+.cp-consent-overlay { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: end center; padding: 18px; background: rgba(0,0,0,.78); overflow-y: auto; }
+.cp-consent-dialog { width: min(100%,760px); max-height: min(90vh,760px); overflow-y: auto; padding: clamp(20px,4vw,32px); border: 2px solid #a78bfa; border-radius: 18px; background: #10172a; color: #fff; box-shadow: 0 18px 70px #000b; font: 16px/1.55 system-ui,sans-serif; }
+.cp-consent-dialog h2 { margin: 0 0 12px; color: #fff; font-size: clamp(1.4rem,3vw,1.8rem); }
+.cp-consent-dialog p { margin: 10px 0; }
+.cp-consent-dialog a { color: #a5f3fc; text-decoration: underline; text-underline-offset: 3px; }
+.cp-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.cp-consent-button { flex: 1 1 180px; min-height: 48px; padding: 11px 15px; border: 2px solid #c4b5fd; border-radius: 10px; background: #312e81; color: #fff; font: inherit; font-weight: 750; cursor: pointer; text-align: center; }
+.cp-consent-button:hover { background: #4338ca; }
+.cp-consent-button:focus-visible, .cp-consent-dialog a:focus-visible, .cp-consent-switch input:focus-visible + .cp-consent-switch-ui, .cp-consent-embed-button:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
+.cp-consent-choice { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0; border-top: 1px solid #64748b; }
+.cp-consent-choice strong, .cp-consent-choice span { display: block; }
+.cp-consent-choice div > span, .cp-consent-retention, .cp-consent-intro { color: #e2e8f0; font-size: .94rem; }
+.cp-consent-switch { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; cursor: pointer; }
+.cp-consent-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cp-consent-switch-ui { position: relative; display: inline-block; width: 52px; height: 30px; border: 2px solid #e2e8f0; border-radius: 999px; background: #475569; }
+.cp-consent-switch-ui::after { content: ""; position: absolute; width: 20px; height: 20px; top: 3px; left: 3px; border-radius: 50%; background: #fff; transition: transform .15s ease; }
+.cp-consent-switch input:checked + .cp-consent-switch-ui { background: #166534; border-color: #86efac; }
+.cp-consent-switch input:checked + .cp-consent-switch-ui::after { transform: translateX(22px); }
+.cp-consent-switch-state { min-width: 28px; color: #fff; font-weight: 800; }
+.cp-consent-status { color: #fde68a; }
+.cp-consent-embed-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border: 2px solid #a78bfa; border-radius: 10px; background: #312e81; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.cp-consent-embed-button:disabled { opacity: .7; cursor: not-allowed; }
+[data-consent-video], [data-consent-map] { padding: 18px; border: 1px solid #64748b; border-radius: 12px; background: #10172a; color: #fff; }
+[data-consent-video] iframe, [data-consent-map] iframe { display: block; width: 100%; min-height: 320px; border: 0; }
+.cp-consent-embed-note { margin: 0 0 12px; color: #e2e8f0; }
+.external-image-placeholder { display: grid; place-items: center; min-height: 180px; padding: 20px; border: 1px dashed #94a3b8; border-radius: 12px; color: #fff; text-align: center; }
+@media(max-width:560px) { .cp-consent-overlay { padding: 8px; place-items: end center; } .cp-consent-dialog { max-height: 94vh; padding: 18px; } .cp-consent-choice { align-items: flex-start; flex-direction: column; } .cp-consent-actions { flex-direction: column; } .cp-consent-button { width: 100%; flex-basis: auto; } }
+@media(prefers-reduced-motion:reduce) { .cp-consent-switch-ui::after { transition: none; } }
